@@ -9,6 +9,9 @@ class UpdateValve : public Task {
             return T_UPDATEVALVE;
         }
     void tick() override;
+    bool guard() override {
+        return servoMotor->isMoving();
+    }
 };
 
 #endif
