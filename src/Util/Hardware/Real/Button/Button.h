@@ -2,6 +2,7 @@
 #define BUTTON_H
 
 #include "./Util/Hardware/Api/IButton.h"
+#include "./Configuration/Hardware.h"
 
 extern unsigned long lastPress;
 extern unsigned long threshold;
