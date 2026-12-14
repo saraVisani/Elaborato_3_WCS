@@ -11,13 +11,16 @@ void InputOutput::read() {
             {
             case 0:{
                 WorkState temp = State::stringToWorkState(listMess[i].c_str());
-                if(temp != WorkState::UNKNOWN_WORK_STATE){
-                    State::setWorkState(temp);
-                    State::setHandshakeState(HandshakeState::IDLE);
-                    buttonSwitch->enable();
-                    sensorPot->enable();
-                    if(temp == WorkState::MANUAL){
-                        firstChangeAuto = true;
+                if(temp != WorkState::UNKNOWN_WORK_STATE || listMess[i] == "NAN"){
+                    if(listMess[i] != "NAN"){
+                        State::setWorkState(temp);
+                        State::setHandshakeState(HandshakeState::IDLE);
+                        buttonSwitch->enable();
+                        sensorPot->enable();
+                        if(temp == WorkState::MANUAL){
+                            firstChangeAuto = true;
+                            lastMeasure = sensorPot->readPercentage();
+                        }
                     }
                 } else {
                     State::setHandshakeState(HandshakeState::UNKNOWN_HANDSHAKE_STATE);
@@ -42,12 +45,16 @@ void InputOutput::read() {
                         case HandshakeState::ALL:
                             sensorPot->disable();
                             buttonSwitch->disable();
+                            stateHandshake = false;
+                            valveHandshake = false;
                             break;
                         case HandshakeState::STATE:
                             buttonSwitch->disable();
+                            stateHandshake = false;
                             break;
                         case HandshakeState::VALVE:
                             sensorPot->disable();
+                            valveHandshake = false;
                             break;
                         default:
                             buttonSwitch->enable();
@@ -66,9 +73,11 @@ void InputOutput::read() {
                     } else {
                         int integerValue;
                         if (checkForNumber(listMess[i], integerValue)) {
-                            if(State::getPercentage() != integerValue && integerValue >= 0 && integerValue <= 0){
-                                State::setPercentage(integerValue);
-                                servoMotor->setAngleWithPercentage(integerValue);
+                            if(!valveHandshake){
+                                if(State::getPercentage() != integerValue && integerValue >= 0 && integerValue <= 100){
+                                    State::setPercentage(integerValue);
+                                    servoMotor->setAngleWithPercentage(integerValue);
+                                }
                             }
                         }
                     }
@@ -77,9 +86,11 @@ void InputOutput::read() {
             default:{
                     int integerValue;
                     if (checkForNumber(listMess[i], integerValue)) {
-                        if(State::getPercentage() != integerValue && integerValue >= 0 && integerValue <= 0){
-                            State::setPercentage(integerValue);
-                            servoMotor->setAngleWithPercentage(integerValue);
+                        if(!valveHandshake){
+                            if(State::getPercentage() != integerValue && integerValue >= 0 && integerValue <= 100){
+                                State::setPercentage(integerValue);
+                                servoMotor->setAngleWithPercentage(integerValue);
+                            }
                         }
                     }
                     break;
