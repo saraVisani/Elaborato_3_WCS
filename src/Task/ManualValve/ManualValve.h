@@ -5,7 +5,6 @@
 
 class ManualValve: public Task{
     private:
-        int lastMeasure = -1;
         unsigned long lastChange = 0;
         const unsigned int THRESHOLD = 1000;
     public:

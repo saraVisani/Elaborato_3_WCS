@@ -9,6 +9,9 @@
 #define P_VALVE A3          // pin
 
 extern volatile bool firstChangeAuto;
+extern volatile int lastMeasure;
+extern volatile bool stateHandshake;
+extern bool valveHandshake;
 
 /* ---- ENUM FOR THE STATUSES ---- */
 

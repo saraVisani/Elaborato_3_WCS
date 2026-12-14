@@ -1,6 +1,9 @@
 #include "Globals.h"
 
-extern volatile bool firstChangeAuto = false;
+volatile bool firstChangeAuto = false;
+volatile int lastMeasure = -1;
+volatile bool stateHandshake = false;
+bool valveHandshake = false;
 
 bool matchHardwareType(HardwareType t1, String t2) {
     HardwareType ht;
@@ -73,7 +76,7 @@ ProblemState State::stringToSystemState(const char* stateString) {
     if (strcasecmp(stateString, "ok") == 0) return OK;
     if (strcasecmp(stateString, "unconnected") == 0) return UNCONNECTED;
     if (strcasecmp(stateString, "not_available") == 0) return NOT_AVAILABLE;
-    if (strcasecmp(stateString, "uncon_notavail") == 0) return UNCON_NOTAVAIL;
+    if (strcasecmp(stateString, "uncon_not_avail") == 0) return UNCON_NOTAVAIL;
     return UNKNOWN_PROBLEM_STATE;
 }
 

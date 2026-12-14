@@ -19,6 +19,7 @@ void ManualValve::tick()
         return;
     }
     if (now - lastChange >= THRESHOLD) {
+        valveHandshake = true;
         if (State::getPercentage() != temp) {
             State::setPercentage(temp);
         }
